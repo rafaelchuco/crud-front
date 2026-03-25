@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD Usuarios Front</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-D284gjDy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ygnrdaA_.css">
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <section class="panel reveal" style="--delay: 80ms">
+        <h2>Panel de control</h2>
+
+        <div class="actions-row">
+          <button id="healthBtn" type="button" class="ghost">Probar health check</button>
+          <button id="loadBtn" type="button">Cargar usuarios</button>
+        </div>
+
+        <div id="statusBox" class="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel reveal" style="--delay: 140ms">
+        <div class="panel-title-row">
+          <h2 id="formTitle">Crear usuario</h2>
+          <button id="cancelEditBtn" type="button" class="ghost small hidden">Cancelar edicion</button>
+        </div>
+
+        <form id="userForm" novalidate>
+          <input id="userId" type="hidden" />
+
+          <div class="field-grid">
+            <label>
+              Nombre
+              <input id="nombre" name="nombre" type="text" maxlength="120" required />
+            </label>
+
+            <label>
+              Email
+              <input id="email" name="email" type="email" maxlength="180" required />
+            </label>
+          </div>
+
+          <button id="submitBtn" type="submit">Guardar usuario</button>
+        </form>
+      </section>
+
+      <section class="panel reveal" style="--delay: 200ms">
+        <div class="panel-title-row">
+          <h2>Usuarios</h2>
+          <span id="countBadge" class="badge">0 registros</span>
+        </div>
+
+        <div id="usersContainer" class="users-container">
+          <p class="empty">Aun no hay datos cargados.</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="userRowTemplate">
+      <article class="user-card">
+        <div>
+          <p class="name"></p>
+          <p class="email"></p>
+          <p class="meta"></p>
+        </div>
+        <div class="card-actions">
+          <button class="small edit-btn" type="button">Editar</button>
+          <button class="small danger delete-btn" type="button">Eliminar</button>
+        </div>
+      </article>
+    </template>
+
+  </body>
+</html>
