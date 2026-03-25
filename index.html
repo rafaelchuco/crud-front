@@ -47,7 +47,22 @@
               Email
               <input id="email" name="email" type="email" maxlength="180" required />
             </label>
+
+            <label>
+              Telefono
+              <input id="telefono" name="telefono" type="tel" maxlength="20" required />
+            </label>
+
+            <label>
+              Direccion
+              <input id="direccion" name="direccion" type="text" maxlength="220" required />
+            </label>
           </div>
+
+          <label class="check-row">
+            <input id="activo" name="activo" type="checkbox" checked />
+            <span>Usuario activo</span>
+          </label>
 
           <button id="submitBtn" type="submit">Guardar usuario</button>
         </form>
@@ -70,6 +85,9 @@
         <div>
           <p class="name"></p>
           <p class="email"></p>
+          <p class="phone"></p>
+          <p class="address"></p>
+          <p class="active"></p>
           <p class="meta"></p>
         </div>
         <div class="card-actions">

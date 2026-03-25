@@ -31,13 +31,13 @@ npm start
 
 ## Funcionalidades
 
-- Configurar Base URL de la API (se guarda en `localStorage`)
 - Health check (`GET /`)
 - Listar usuarios (`GET /usuarios`)
 - Crear usuario (`POST /usuarios`)
 - Editar usuario (`PUT /usuarios/:id`)
 - Eliminar usuario (`DELETE /usuarios/:id`)
-- Validacion basica de `nombre` y formato de `email`
+- Validacion basica de `nombre`, `email`, `telefono`, `direccion` y `activo`
+- Formulario alineado con el backend: `nombre`, `email`, `telefono`, `direccion`, `activo`
 
 ## URL recomendada
 

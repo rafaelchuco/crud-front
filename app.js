@@ -8,6 +8,9 @@ const dom = {
   userId: document.querySelector("#userId"),
   nombre: document.querySelector("#nombre"),
   email: document.querySelector("#email"),
+  telefono: document.querySelector("#telefono"),
+  direccion: document.querySelector("#direccion"),
+  activo: document.querySelector("#activo"),
   submitBtn: document.querySelector("#submitBtn"),
   formTitle: document.querySelector("#formTitle"),
   cancelEditBtn: document.querySelector("#cancelEditBtn"),
@@ -46,6 +49,10 @@ function toDateString(value) {
 
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validateTelefono(telefono) {
+  return /^\+?[0-9\s-]{7,20}$/.test(telefono);
 }
 
 async function apiFetch(path, options = {}) {
@@ -105,6 +112,9 @@ function setEditMode(user = null) {
   dom.userId.value = user.id;
   dom.nombre.value = user.nombre || "";
   dom.email.value = user.email || "";
+  dom.telefono.value = user.telefono || "";
+  dom.direccion.value = user.direccion || "";
+  dom.activo.checked = user.activo !== false;
   dom.formTitle.textContent = "Editar usuario";
   dom.submitBtn.textContent = "Actualizar usuario";
   dom.cancelEditBtn.classList.remove("hidden");
@@ -125,6 +135,9 @@ function renderUsers() {
     const node = dom.userRowTemplate.content.cloneNode(true);
     node.querySelector(".name").textContent = user.nombre || "Sin nombre";
     node.querySelector(".email").textContent = user.email || "Sin email";
+    node.querySelector(".phone").textContent = `Telefono: ${user.telefono || "Sin telefono"}`;
+    node.querySelector(".address").textContent = `Direccion: ${user.direccion || "Sin direccion"}`;
+    node.querySelector(".active").textContent = user.activo ? "Estado: Activo" : "Estado: Inactivo";
     node.querySelector(".meta").textContent = `ID: ${user.id} | Creado: ${toDateString(user.created_at)}`;
 
     node.querySelector(".edit-btn").addEventListener("click", () => {
@@ -187,6 +200,9 @@ async function onSubmitForm(event) {
   const id = dom.userId.value.trim();
   const nombre = dom.nombre.value.trim();
   const email = dom.email.value.trim().toLowerCase();
+  const telefono = dom.telefono.value.trim();
+  const direccion = dom.direccion.value.trim();
+  const activo = dom.activo.checked;
 
   if (!nombre) {
     setStatus("El nombre es obligatorio.", "error");
@@ -198,7 +214,17 @@ async function onSubmitForm(event) {
     return;
   }
 
-  const payload = { nombre, email };
+  if (!telefono || !validateTelefono(telefono)) {
+    setStatus("Debes ingresar un telefono valido.", "error");
+    return;
+  }
+
+  if (!direccion) {
+    setStatus("La direccion es obligatoria.", "error");
+    return;
+  }
+
+  const payload = { nombre, email, telefono, direccion, activo };
   const isEditing = Boolean(id);
 
   const restore = setLoading(dom.submitBtn, isEditing ? "Actualizando..." : "Creando...");
